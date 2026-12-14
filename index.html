@@ -15,71 +15,67 @@
 <link rel="stylesheet" href="v2.css">
 
 <style>
-/* Full-width photo sections with text on the same visual surface. */
-.hero,.about{isolation:isolate;position:relative;overflow:hidden;background:#e9e9e7}
-.hero::before,.about::before,.hero::after,.about::after{content:none}
-.hero,.about{display:grid;align-items:center}
-.hero{min-height:100svh;padding-top:100px;padding-bottom:48px}
-.about{min-height:680px;padding:64px 0}
-.feature-photo{position:absolute;inset:0 0 0 auto;width:65%;height:100%;object-fit:cover;object-position:center 16%}
-.hero::after,.about::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#e9e9e7 21%,#e9e9e7 35%,rgba(233,233,231,.94) 41%,transparent 62%)}
-.about .feature-photo{object-position:center 12%}
-.hero .hero__grid,.about .about__grid{position:relative;z-index:2;display:block;padding-bottom:0}
-.hero__text,.about__body{width:48%;max-width:530px;padding-bottom:0}
-.hero__l1{font-size:clamp(54px,8vw,112px)}
-.hero__l2{font-size:clamp(58px,8.5vw,120px)}
-.result .result__grid,.how .how__grid{display:block}
+:root{--surface:#f3f1ef;--ink:#221c1e;--accent:#651d2c;--studio:#242022}
+body,.hero,.result,.program.section,.how,.next,.final{background:var(--surface)}
+.hero,.program.section,.about,.final{position:relative;isolation:isolate;overflow:hidden}
+.hero::before,.hero::after,.about::before,.about::after{content:none}
+.hero{min-height:0;padding:clamp(125px,12vw,180px) 0 clamp(60px,8vw,110px)}
+.hero .hero__grid,.result .result__grid,.how .how__grid,.program .wrap,.about .about__grid{display:block}
+.hero .hero__grid,.program .wrap,.about .about__grid,.final .final__in{position:relative;z-index:1}
+.hero__text,.program__head,.program .lessons,.about__body,.final .final__box{width:53%;max-width:620px}
+.hero__text,.about__body{padding-bottom:0}
+.hero__l1{font-size:clamp(62px,8vw,110px)}
+.hero__l2{font-size:clamp(67px,8.5vw,120px)}
+.hero__lead,.about__lead,.final .final__text,.final .final__note,.final .final__note a{color:inherit}
+.hero .hero__sub,.program .gold,.final .gold,.hero__l2{color:var(--accent)}
+.result.section,.program.section,.how.section,.next.section,.final{padding:clamp(44px,7vw,100px) 0}
 .result__body,.how__body{max-width:760px;margin-inline:auto;padding-bottom:0}
-.result.section,.program.section,.how.section{padding:clamp(44px,7vw,100px) 0}
-.program .wrap{display:block;max-width:1040px}
-.program .lessons{margin-bottom:0}
-.final .final__box{width:100%;max-width:760px;margin-inline:auto}
-@media(max-width:980px){
-  .hero,.about{min-height:0;padding:0;isolation:isolate;align-items:end}
-  .hero{margin-top:76px}
-  .hero,.about{--photo-height:clamp(330px,122vw,680px)}
-  .feature-photo{
-    position:absolute;inset:0 0 auto;width:100%;height:var(--photo-height);
-    object-fit:cover;object-position:center top;
-    -webkit-mask-image:linear-gradient(to bottom,#000 54%,rgba(0,0,0,.68) 68%,rgba(0,0,0,.16) 82%,transparent 96%);
-    mask-image:linear-gradient(to bottom,#000 54%,rgba(0,0,0,.68) 68%,rgba(0,0,0,.16) 82%,transparent 96%);
-  }
-  .hero::after,.about::after{content:none}
-  .hero .hero__grid,.about .about__grid{
-    padding-top:calc(var(--photo-height) * .93);padding-bottom:36px;
-  }
-  .hero__text,.about__body,.hero__lead,.about__lead,.hero__sub{color:#211a1b}
-  .hero .eyebrow,.about .eyebrow,.hero__l2,.about .h2 em{color:#651926}
-  .hero__text,.about__body{width:100%;max-width:600px;margin-inline:auto}
-  .hero__l1{font-size:clamp(49px,13vw,96px)}
-  .hero__l2{font-size:clamp(53px,14vw,102px)}
-  .hero__lead{margin-top:16px}
-  .about__lead{margin:16px 0 24px}
+.program .lessons,.program__head{margin-bottom:0}
+.program .lessons{margin-top:24px}
+.program .h2,.final .h2,.final .price__now,.program.section,.final{color:var(--ink)}
+.program .eyebrow,.final .eyebrow{color:var(--accent)}
+.final .final__in{display:block}
+.final .final__box{margin:0}
+.feature-photo{
+  position:absolute;right:0;top:0;width:54%;height:100%;
+  object-fit:cover;object-position:center 14%;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 22%),linear-gradient(to bottom,transparent,#000 12%,#000 82%,transparent);
+  mask-image:linear-gradient(to right,transparent,#000 22%),linear-gradient(to bottom,transparent,#000 12%,#000 82%,transparent);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
 }
-
-/* Photos carry the program and final offer as part of their sections. */
-.program.section,.final{position:relative;isolation:isolate;overflow:hidden;background:#e9e9e7;color:#211a1b}
-.program .wrap,.final .final__in{position:relative;z-index:2}
-.program .wrap{max-width:1280px}
-.program .program__head,.program .lessons{max-width:580px;width:50%}
-.program .program__head{margin-bottom:24px}
-.program .h2,.final .h2,.final .final__text,.final .final__note,.final .final__note a,.final .price__now{color:#211a1b}
-.program .eyebrow,.final .eyebrow,.program .gold,.final .gold{color:#651926}
-.program .feature-photo,.final .feature-photo{
-  width:58%;object-position:center 10%;
-  -webkit-mask-image:linear-gradient(to right,transparent 4%,#000 29%);
-  mask-image:linear-gradient(to right,transparent 4%,#000 29%);
+.about.section{
+  background:linear-gradient(to bottom,var(--surface),var(--studio) 58px,var(--studio) calc(100% - 58px),var(--surface));
+  color:#fff9f5;padding:clamp(90px,9vw,125px) 0;
 }
-.final .final__box{width:50%;max-width:560px;margin:0}
+.about .feature-photo{filter:grayscale(1) brightness(.77);object-position:center 14%}
+.about .h2,.about .h2 em,.about .stat b,.about .stat span,.about .eyebrow{color:inherit}
+.about .stat{border-color:rgba(255,255,255,.28)}
+.about .eyebrow::before{background:currentColor}
 @media(max-width:980px){
-  .program.section,.final{--photo-height:clamp(280px,98vw,545px);padding:0 0 42px}
-  .program .feature-photo,.final .feature-photo{
-    width:100%;height:var(--photo-height);object-position:center top;
-    -webkit-mask-image:linear-gradient(to bottom,#000 52%,rgba(0,0,0,.65) 67%,rgba(0,0,0,.12) 82%,transparent 95%);
-    mask-image:linear-gradient(to bottom,#000 52%,rgba(0,0,0,.65) 67%,rgba(0,0,0,.12) 82%,transparent 95%);
+  .hero{margin-top:76px;padding:24px 0 42px}
+  .hero__text,.program .lessons,.about__body,.final .final__box{width:100%;max-width:620px;margin-inline:auto}
+  .hero__text>.eyebrow,.hero__title,.program__head,.final .final__box>.eyebrow,.final .h2{max-width:55%}
+  .hero__title,.program__head,.final .h2{position:relative}
+  .hero__l1{font-size:clamp(31px,9.3vw,67px)}
+  .hero__l2{font-size:clamp(36px,10.5vw,75px)}
+  .hero__lead{max-width:40ch;margin-top:22px}
+  .hero__text>.eyebrow,.final .eyebrow{letter-spacing:.13em}
+  .hero__title{min-height:clamp(110px,35vw,230px);margin-bottom:0}
+  .program__head,.final .h2{min-height:clamp(130px,38vw,230px)}
+  .program__head .h2,.final .h2{font-size:clamp(26px,7.3vw,52px);line-height:1.04}
+  .program.section,.final{padding-top:32px}
+  .program__head{width:55%}
+  .hero .feature-photo,.program .feature-photo,.final .feature-photo{
+    width:55%;height:clamp(185px,58vw,370px);object-position:center top;
   }
-  .program .wrap,.final .final__in{padding-top:calc(var(--photo-height) * .92)}
-  .program .program__head,.program .lessons,.final .final__box{width:100%;max-width:600px;margin-inline:auto}
+  .about.section{padding:clamp(250px,81vw,495px) 0 82px}
+  .about .feature-photo{
+    width:100%;height:clamp(340px,114vw,585px);object-position:center top;
+    -webkit-mask-image:linear-gradient(to bottom,transparent,#000 13%,#000 51%,transparent 93%);
+    mask-image:linear-gradient(to bottom,transparent,#000 13%,#000 51%,transparent 93%);
+    -webkit-mask-composite:source-over;mask-composite:add;
+  }
+  .about__lead{margin:16px 0 22px}
 }
 </style>
 </head>
