@@ -15,60 +15,36 @@
 <link rel="stylesheet" href="v2.css">
 
 <style>
-/* New professional photos: natural proportions and editorial layout. */
-.hero__grid{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(24px,4vw,70px);align-items:center;padding-bottom:70px}
-.hero__text{position:relative;z-index:3;min-width:0}
-.hero__l1{font-size:clamp(64px,8.2vw,118px)}
-.hero__l2{font-size:clamp(70px,8.8vw,128px)}
-.hero__fig{position:relative;right:auto;bottom:auto;width:100%;margin:0;align-self:center}
-.cut{filter:none;object-fit:contain}
-.cut--hero{width:auto;max-width:100%;max-height:76svh;margin:0 auto}
-.tag--a{top:auto;bottom:22%;right:0}
-.tag--b{top:auto;bottom:12%;right:0}
-.tag--c{top:auto;bottom:2%;left:0}
-.result__grid,.how__grid,.about__grid{align-items:center}
-.result__fig,.how__fig,.about__fig{margin:0;align-self:center}
-.cut--blazer,.cut--pose,.cut--profile{width:100%;max-width:540px;margin:0 auto;transform:none}
-.program{padding-bottom:clamp(84px,11vw,168px)}
-.program .wrap{align-items:center}
-.lessons{margin-bottom:0}
-.cut--dress{width:100%;max-width:520px;align-self:center;margin:0;filter:none}
-.about{padding-bottom:clamp(84px,11vw,168px)}
-.about__body{padding-bottom:0}
-.final__bg::before{width:53%;background-image:url("img/new-final.webp");background-position:center;background-size:contain;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 100%);mask-image:linear-gradient(90deg,#000 80%,transparent 100%)}
-.final__bg::after{background:linear-gradient(90deg,transparent 42%,#E9E9E7 54%)}
-.final__box{width:48%}
+/* Full-width photo sections with text on the same visual surface. */
+.hero,.about{isolation:isolate;position:relative;overflow:hidden;background:#e9e9e7}
+.hero::before,.about::before,.hero::after,.about::after{content:none}
+.hero,.about{display:grid;align-items:center}
+.hero{min-height:100svh;padding-top:100px;padding-bottom:48px}
+.about{min-height:680px;padding:64px 0}
+.feature-photo{position:absolute;inset:0 0 0 auto;width:65%;height:100%;object-fit:cover;object-position:center 16%}
+.hero::after,.about::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#e9e9e7 21%,#e9e9e7 35%,rgba(233,233,231,.94) 41%,transparent 62%)}
+.about .feature-photo{object-position:center 12%}
+.hero .hero__grid,.about .about__grid{position:relative;z-index:2;display:block;padding-bottom:0}
+.hero__text,.about__body{width:48%;max-width:530px;padding-bottom:0}
+.hero__l1{font-size:clamp(54px,8vw,112px)}
+.hero__l2{font-size:clamp(58px,8.5vw,120px)}
+.result .result__grid,.how .how__grid{display:block}
+.result__body,.how__body{max-width:760px;margin-inline:auto;padding-bottom:0}
+.result.section,.program.section,.how.section{padding:clamp(44px,7vw,100px) 0}
+.program .wrap{display:block;max-width:1040px}
+.program .lessons{margin-bottom:0}
+.final .final__box{width:100%;max-width:760px;margin-inline:auto}
 @media(max-width:980px){
-  .hero__grid{display:block;padding-bottom:32px}
-  .hero__l1{font-size:clamp(48px,16vw,128px)}
-  .hero__l2{font-size:clamp(52px,17vw,136px)}
-  .hero__fig{width:min(100%,520px);margin:30px auto 0}
-  .cut--hero{max-height:none;width:100%}
-  .tag--a{bottom:22%;right:0}.tag--b{bottom:12%;right:0}.tag--c{bottom:2%;left:0}
-  .result__fig,.how__fig,.about__fig{margin:0}
-  .cut--blazer,.cut--pose,.cut--profile,.cut--dress{width:min(100%,440px);margin:0 auto}
-  .lessons{margin-bottom:30px}
-  .about__body{padding-bottom:24px}
-  .final{padding-top:min(68vw,520px)}
-  .final__box{width:100%}
-  .final__bg::before{width:100%;height:min(68vw,520px);background-size:cover;background-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
-  .final__bg::after{background:none}
-}
-
-@media (max-width:980px){
-  .result.section,.program.section,.how.section,.about.section{padding:clamp(36px,7vw,72px) 0}
-  .result__grid,.how__grid,.about__grid{gap:24px}
-  .result__fig{order:0}
-  .result__body{padding-bottom:0}
-  .result__body .h2,.how__body .h2{margin-bottom:24px}
-  .program .wrap{grid-template-areas:"head" "fig" "lessons";row-gap:20px}
-  .program__head,.program .lessons{margin-bottom:0}
-  .cut--blazer,.cut--dress,.cut--profile{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
-  .cut--blazer,.cut--dress{aspect-ratio:4/3;object-fit:cover;object-position:center top}
-  .how__fig{display:none}
-  .about__body{padding-bottom:0}
-  .about__lead{margin:18px 0 24px}
-  .final__bg::before{background-size:contain;background-repeat:no-repeat}
+  .hero,.about{min-height:0;padding:0;isolation:isolate;align-items:end}
+  .hero{margin-top:76px}
+  .feature-photo{position:relative;inset:auto;grid-area:1/1;width:100%;height:auto;align-self:start;aspect-ratio:4/5;object-position:center top}
+  .hero::after,.about::after{grid-area:1/1;position:relative;align-self:stretch;background:linear-gradient(180deg,transparent 28%,rgba(233,233,231,.12) 38%,#e9e9e7 72%)}
+  .hero .hero__grid,.about .about__grid{grid-area:1/1;padding-top:clamp(280px,81vw,620px);padding-bottom:36px}
+  .hero__text,.about__body{width:100%;max-width:600px;margin-inline:auto}
+  .hero__l1{font-size:clamp(49px,13vw,96px)}
+  .hero__l2{font-size:clamp(53px,14vw,102px)}
+  .hero__lead{margin-top:16px}
+  .about__lead{margin:16px 0 24px}
 }
 </style>
 </head>
@@ -96,7 +72,7 @@
 
 <!-- HERO -->
 <section class="hero" id="hero">
-  <div class="light" aria-hidden="true"></div>
+  <img class="feature-photo" src="img/new-hero.webp" alt="" width="1365" height="2047" fetchpriority="high">
   <div class="wrap hero__grid">
     <div class="hero__text">
       <p class="eyebrow reveal">Курс Елизаветы Медич</p>
@@ -112,24 +88,12 @@
       </div>
     </div>
 
-    <div class="hero__fig" aria-hidden="false">
-      <img class="cut cut--hero" src="img/new-hero.webp" alt="Елизавета Медич" width="1365" height="2047" fetchpriority="high">
-      <span class="tag tag--a">разбор косметики</span>
-      <span class="tag tag--b">ровный тон</span>
-      <span class="tag tag--c">мягкая коррекция</span>
-    </div>
-  </div>
-  <div class="wrap hero__foot">
-    <span>Косметичка</span><i></i><span>Техники</span><i></i><span>Образы</span>
   </div>
 </section>
 
 <!-- RESULT -->
 <section class="section result" id="result">
   <div class="wrap result__grid">
-    <div class="result__fig">
-      <img class="cut cut--blazer" src="img/new-result.webp" alt="" width="1365" height="2047">
-    </div>
     <div class="result__body">
       <p class="eyebrow reveal">Что ты получишь</p>
       <h2 class="h2 reveal">Макияж, который хочется <em>носить каждый день</em></h2>
@@ -180,7 +144,6 @@
       </article>
     </div>
 
-    <img class="cut cut--dress" src="img/new-program.webp" alt="" width="1365" height="2047">
   </div>
 </section>
 
@@ -197,15 +160,12 @@
       </ol>
       <a class="btn reveal" href="#pay" data-pay>Оплатить</a>
     </div>
-    <div class="how__fig">
-      <img class="cut cut--pose" src="img/new-how.webp" alt="" width="1365" height="2047">
-    </div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section class="section about" id="about">
-  <div class="light light--about" aria-hidden="true"></div>
+  <img class="feature-photo" src="img/new-program.webp" alt="" width="1365" height="2047" loading="lazy">
   <div class="wrap about__grid">
     <div class="about__body">
       <p class="eyebrow reveal">Обо мне</p>
@@ -217,9 +177,6 @@
         <div class="stat reveal"><b>15+</b><span>выпускников PRO</span></div>
         <div class="stat reveal"><b>TOP</b><span>амбассадор бренда</span></div>
       </div>
-    </div>
-    <div class="about__fig">
-      <img class="cut cut--profile" src="img/new-about.webp" alt="Елизавета Медич" width="1365" height="2047">
     </div>
   </div>
 </section>
@@ -252,7 +209,6 @@
 
 <!-- FINAL CTA / PAY -->
 <section class="final" id="pay">
-  <div class="final__bg" aria-hidden="true"></div>
   <div class="wrap final__in">
     <div class="final__box">
       <p class="eyebrow eyebrow--light reveal">Макияж для себя</p>
