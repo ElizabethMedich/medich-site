@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Макияж для себя - Елизавета Медич</title>
-<meta name="description" content="Курс Елизаветы Медич: макияж для себя за 15-20 минут. Подберёшь средства под свою кожу, сэкономишь бюджет и будешь выглядеть дорого в любой ситуации.">
+<meta name="description" content="Макияж для себя: три урока Елизаветы Медич, подбор косметики и безупречный тон.">
 <meta name="theme-color" content="#F4F4F2">
 <meta property="og:title" content="Макияж для себя - Елизавета Медич">
-<meta property="og:description" content="Утро без суеты, бюджет под контролем, кожа как с обложки. Курс Елизаветы Медич.">
+<meta property="og:description" content="Макияж для себя: три урока Елизаветы Медич, подбор косметики и безупречный тон.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="img/new-hero.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235B0F1B'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23F4F4F2'%3EMB%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%235B0F1B'/%3E%3Ctext%20x='32'%20y='43'%20font-family='Georgia,serif'%20font-size='30'%20text-anchor='middle'%20fill='%23F4F4F2'%3EMB%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/PlayfairRomanVF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="v2.css">
 
@@ -54,6 +54,22 @@
   .final__bg::before{width:100%;height:min(68vw,520px);background-size:cover;background-position:center top;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
   .final__bg::after{background:none}
 }
+
+@media (max-width:980px){
+  .result.section,.program.section,.how.section,.about.section{padding:clamp(36px,7vw,72px) 0}
+  .result__grid,.how__grid,.about__grid{gap:24px}
+  .result__fig{order:0}
+  .result__body{padding-bottom:0}
+  .result__body .h2,.how__body .h2{margin-bottom:24px}
+  .program .wrap{grid-template-areas:"head" "fig" "lessons";row-gap:20px}
+  .program__head,.program .lessons{margin-bottom:0}
+  .cut--blazer,.cut--dress,.cut--profile{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+  .cut--blazer,.cut--dress{aspect-ratio:4/3;object-fit:cover;object-position:center top}
+  .how__fig{display:none}
+  .about__body{padding-bottom:0}
+  .about__lead{margin:18px 0 24px}
+  .final__bg::before{background-size:contain;background-repeat:no-repeat}
+}
 </style>
 </head>
 <body>
@@ -69,7 +85,7 @@
       <a href="#program">Программа</a>
       <a href="#about">Обо мне</a>
       <a href="#reviews" data-reviews-link hidden>Отзывы</a>
-      <a href="#next">Что дальше</a>
+      <a href="#next">Профессия визажист</a>
     </nav>
     <a class="btn btn--sm" href="#pay" data-pay>Оплатить</a>
     <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
@@ -88,23 +104,23 @@
         <span class="hero__l1 reveal">Макияж</span>
         <span class="hero__l2 reveal">для себя</span>
       </h1>
-      <p class="hero__lead reveal">Хватит тратить утро и бюджет впустую. Подберёшь своё и будешь собираться за 15-20 минут с дорогой кожей.</p>
-      <p class="hero__sub reveal">Любое событие и каждый день - в своём лучшем виде.</p>
+      <p class="hero__lead reveal">Покажу, как подобрать косметику под себя, сделать ровный тон и собрать образ, который тебе нравится.</p>
+      <p class="hero__sub reveal">Для будней, свиданий и особенных событий.</p>
       <div class="hero__cta reveal">
-        <a class="btn" href="#pay" data-pay>Оплатить</a>
+        <a class="btn" href="#pay" data-pay>Хочу на курс</a>
         <a class="link" href="#program">Смотреть программу <span aria-hidden="true">→</span></a>
       </div>
     </div>
 
     <div class="hero__fig" aria-hidden="false">
       <img class="cut cut--hero" src="img/new-hero.webp" alt="Елизавета Медич" width="1365" height="2047" fetchpriority="high">
-      <span class="tag tag--a">15-20 минут</span>
-      <span class="tag tag--b">дорогая кожа</span>
-      <span class="tag tag--c">твой макияж</span>
+      <span class="tag tag--a">разбор косметики</span>
+      <span class="tag tag--b">ровный тон</span>
+      <span class="tag tag--c">мягкая коррекция</span>
     </div>
   </div>
   <div class="wrap hero__foot">
-    <span>Дорогая кожа</span><i></i><span>Твой макияж</span><i></i><span>15 минут</span>
+    <span>Косметичка</span><i></i><span>Техники</span><i></i><span>Образы</span>
   </div>
 </section>
 
@@ -116,13 +132,13 @@
     </div>
     <div class="result__body">
       <p class="eyebrow reveal">Что ты получишь</p>
-      <h2 class="h2 reveal">Утро без суеты, деньги <em>на своё</em>, кожа как с обложки</h2>
+      <h2 class="h2 reveal">Макияж, который хочется <em>носить каждый день</em></h2>
       <ul class="ticks">
-        <li class="reveal"><b>01</b><span>Знаешь, какие средства подходят именно твоей коже</span></li>
-        <li class="reveal"><b>02</b><span>Покупаешь только то, чем пользуешься каждый день</span></li>
-        <li class="reveal"><b>03</b><span>Тон ложится так, что кожа выглядит дорого</span></li>
-        <li class="reveal"><b>04</b><span>Собираешься на любое событие за 15-20 минут</span></li>
-        <li class="reveal"><b>05</b><span>Выглядишь классно каждый день, как раньше только по праздникам</span></li>
+        <li class="reveal"><b>01</b><span>Знаешь, какие продукты подходят именно твоей коже.</span></li>
+        <li class="reveal"><b>02</b><span>Собираешь косметичку из средств, которыми действительно пользуешься.</span></li>
+        <li class="reveal"><b>03</b><span>Делаешь ровный тон и мягкую коррекцию лица.</span></li>
+        <li class="reveal"><b>04</b><span>Умеешь сделать лёгкий дневной образ и усилить его для вечера.</span></li>
+        <li class="reveal"><b>05</b><span>Растушёвываешь стрелку для выразительного взгляда.</span></li>
       </ul>
       <a class="btn reveal" href="#pay" data-pay>Хочу так же</a>
     </div>
@@ -135,31 +151,31 @@
   <div class="wrap">
     <div class="program__head">
       <p class="eyebrow eyebrow--light reveal">Программа</p>
-      <h2 class="h2 h2--light reveal"><span class="gold">3 урока</span> и твой личный доступ</h2>
+      <h2 class="h2 h2--light reveal"><span class="gold">Три урока</span> для твоего идеального макияжа</h2>
     </div>
 
     <div class="lessons">
       <article class="lesson reveal">
         <span class="lesson__n">01</span>
-        <h3>Свои средства</h3>
-        <p>Как подобрать продукты под свой тип кожи и покупать только то, что реально пригодится.</p>
+        <h3>Разбор косметички</h3>
+        <p>Покажу, как подобрать средства под свою кожу и понять, что действительно стоит докупить.</p>
       </article>
       <article class="lesson lesson--hot reveal">
         <span class="lesson__n">02</span>
-        <h3>Дорогая кожа</h3>
-        <p>Как наносить тон, чтобы кожа выглядела дорого.</p>
-        <p class="lesson__hint">Самое ценное - во второй половине урока. Именно ради неё многие и приходят.</p>
+        <h3>Ровный тон и мягкая коррекция</h3>
+        <p>Покажу, как наносить тон и куда ставить акценты, чтобы подчеркнуть черты лица.</p>
+
       </article>
       <article class="lesson reveal">
         <span class="lesson__n">03</span>
-        <h3>Сборы за 15-20 минут</h3>
-        <p>Собираем себя на любое событие и на каждый день: быстро, спокойно и красиво.</p>
+        <h3>Растушёванная стрелка</h3>
+        <p>Покажу по шагам, как нарисовать мягкую стрелку и сделать «кошачий взгляд».</p>
       </article>
       <article class="lesson lesson--bonus reveal">
-        <span class="lesson__n">&#9733;</span>
+        <span class="lesson__n">★</span>
         <div>
-          <h3>Закрытый канал Лизы</h3>
-          <p>Личное пространство, куда попадают только свои. Здесь Лиза делится тем, чего нет в открытом доступе: лучшие находки, хиты и хаки. И отвечает на твои вопросы.</p>
+          <h3>Закрытый Telegram-канал</h3>
+          <p>Буду делиться любимыми продуктами, бьюти-лайфхаками и отвечать на твои вопросы.</p>
         </div>
       </article>
     </div>
@@ -173,11 +189,11 @@
   <div class="wrap how__grid">
     <div class="how__body">
       <p class="eyebrow reveal">Как это проходит</p>
-      <h2 class="h2 reveal">Всё в Telegram, <em>в твоём темпе</em></h2>
+      <h2 class="h2 reveal">Учись в удобном темпе <em>прямо в Telegram</em></h2>
       <ol class="steps">
         <li class="reveal"><b>01</b><div><h3>Оплачиваешь</h3><p>Безопасная оплата картой на сайте.</p></div></li>
         <li class="reveal"><b>02</b><div><h3>Получаешь доступ</h3><p>Ссылка на уроки приходит сразу после оплаты.</p></div></li>
-        <li class="reveal"><b>03</b><div><h3>Смотришь и повторяешь</h3><p>Урок за уроком, на своей коже и своих средствах.</p></div></li>
+        <li class="reveal"><b>03</b><div><h3>Смотришь и повторяешь</h3><p>Повторяй техники на себе, с косметикой из своей косметички.</p></div></li>
       </ol>
       <a class="btn reveal" href="#pay" data-pay>Оплатить</a>
     </div>
@@ -194,10 +210,10 @@
     <div class="about__body">
       <p class="eyebrow reveal">Обо мне</p>
       <h2 class="h2 h2--xl reveal">Елизавета <em>Медич</em></h2>
-      <p class="about__lead reveal">Beauty-мастер, наставник и предприниматель. Владелица студии в Екатеринбурге. Учу делать макияж для себя и помогаю мастерам расти в доходе.</p>
+      <p class="about__lead reveal">Я визажист и бьюти-наставник. Уже пять лет работаю в бьюти и руковожу командой своей студии Medich Beauty в Екатеринбурге.</p>
       <div class="stats">
-        <div class="stat reveal"><b>5 лет</b><span>в индустрии Beauty</span></div>
-        <div class="stat reveal"><b>Студия</b><span>собственный бизнес</span></div>
+        <div class="stat reveal"><b>5 лет</b><span>в бьюти-индустрии</span></div>
+        <div class="stat reveal"><b>Студия</b><span>с командой мастеров</span></div>
         <div class="stat reveal"><b>15+</b><span>выпускников PRO</span></div>
         <div class="stat reveal"><b>TOP</b><span>амбассадор бренда</span></div>
       </div>
@@ -222,12 +238,12 @@
   <div class="wrap">
     <div class="next__card reveal">
       <div>
-        <p class="eyebrow eyebrow--light">Что дальше</p>
-        <h2 class="h2 h2--light">После курса у тебя уже есть <em>профессиональные знания</em></h2>
-        <p class="next__text">А с ними можно зарабатывать. Приходи на обучение визажистов - расскажу, как сделать из макияжа профессию и доход.</p>
+        <p class="eyebrow eyebrow--light">Обучение и наставничество</p>
+        <h2 class="h2 h2--light">Профессия <em>визажист</em></h2>
+        <p class="next__text">Обучаю визажистов с нуля и помогаю мастерам развиваться. Напиши мне в Telegram, расскажу, с чего начать.</p>
       </div>
       <div class="next__btns">
-        <a class="btn btn--light" href="https://t.me/medich_f" target="_blank" rel="noopener">Узнать про обучение</a>
+        <a class="btn btn--light" href="https://t.me/ElizabethMedich" target="_blank" rel="noopener">Узнать про обучение</a>
         <a class="link link--light" href="https://instagram.com/medich__beauty" target="_blank" rel="noopener">@medich__beauty <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -240,11 +256,11 @@
   <div class="wrap final__in">
     <div class="final__box">
       <p class="eyebrow eyebrow--light reveal">Макияж для себя</p>
-      <h2 class="h2 h2--light reveal">Хочешь выглядеть <span class="gold">дорого</span> в любой ситуации?</h2>
-      <p class="final__text reveal">3 урока и закрытый канал Лизы, где ты получаешь то, чего нет в открытом доступе.</p>
-      <div class="price reveal" id="price" hidden>
+      <h2 class="h2 h2--light reveal">Твой идеальный макияж <span class="gold">начинается здесь</span></h2>
+      <p class="final__text reveal">Три урока, профессиональные техники и мой закрытый Telegram-канал.</p>
+      <div class="price reveal" id="price">
         <span class="price__old" id="priceOld"></span>
-        <span class="price__now" id="priceNow"></span>
+        <span class="price__now" id="priceNow">3 490 ₽</span>
       </div>
       <a class="btn btn--gold reveal" href="#pay" data-pay-btn id="payBtn">Оплатить</a>
       <p class="final__note reveal">Нажимая «Оплатить», ты соглашаешься с <a href="oferta.html" target="_blank">офертой</a> и <a data-doc="privacy" href="#" target="_blank" rel="noopener">политикой конфиденциальности</a>.</p>
@@ -273,6 +289,7 @@
     <p class="foot__req" id="req"></p>
   </div>
 </footer>
+
 
 <script src="script.js"></script>
 </body>
