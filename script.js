@@ -3,7 +3,7 @@
    ===================================================== */
 const CONFIG = {
   // Ссылка на оплату (Продамус). Пока пусто - кнопки «Оплатить» просто прокручивают к блоку оплаты.
-  payUrl: "https://payform.ru/n8d12Sz/",
+  payUrl: "https://t.me/MedichPro_bot?start=medich-makeup-buy",
 
   // Цена. Если пусто - блок с ценой скрыт. Пример: priceText: "4 900 ₽", oldPriceText: "7 900 ₽"
   priceText: "3 490 ₽",
